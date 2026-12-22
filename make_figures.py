@@ -42,7 +42,7 @@ if '1' in which:   # ------------------------------------------------ relaxation
     let(f,.0,.995,'a'); let(f,.505,.995,'b'); let(f,.0,.42,'c'); f.savefig('figures/fig1.pdf',dpi=600); f.savefig('figures/fig1.png',dpi=300)
 
 if '2' in which:   # ------------------------------------------------ landing + ensemble (double column)
-    H=2.55; f=plt.figure(figsize=(W2,H)); wa=H*1200/2000/W2; A=f.add_axes([0,0,wa,1]); sky(A,'renders/r_nominal_d.png'); m=json.load(open('renders/r_nominal.json')); 
+    H=2.45; f=plt.figure(figsize=(W2,H)); wa=H*1200/2000/W2; A=f.add_axes([0,0,wa,1]); sky(A,'renders/r_nominal_d.png'); m=json.load(open('renders/r_nominal.json')); 
     alt=[y[3,int(np.argmin(abs(te-t)))] for t,_ in m['lab']]
     for i,((t,(px,py)),a) in enumerate(zip(m['lab'],alt)):
         A.text(px-.08,py+(.035 if i==len(alt)-1 else 0),('%.1f s'%t if i else '0 s'),color=('white' if i<len(alt)-1 else INK),fontsize=6.5,ha='right',va='center')
@@ -62,7 +62,7 @@ if '2' in which:   # ------------------------------------------------ landing + 
 
 if '3' in which:   # ------------------------------------------------ bound and gap (double column)
     from scipy.interpolate import RegularGridInterpolator, PchipInterpolator
-    H=1.55; f=plt.figure(figsize=(W2,H)); yb,hb=.225,.655; A=f.add_axes([.058,yb,.205,hb]); lo=2060; yy=np.linspace(0,1,200)[:,None]; im=A.imshow(np.repeat(yy,2,1),extent=(tg[0],14,lo,2300),origin='lower',aspect='auto',cmap=LinearSegmentedColormap.from_list('t',['#D3EFEB','#5CC4B7']),vmin=0,vmax=.75)
+    H=1.48; f=plt.figure(figsize=(W2,H)); yb,hb=.225,.655; A=f.add_axes([.058,yb,.205,hb]); lo=2060; yy=np.linspace(0,1,200)[:,None]; im=A.imshow(np.repeat(yy,2,1),extent=(tg[0],14,lo,2300),origin='lower',aspect='auto',cmap=LinearSegmentedColormap.from_list('t',['#D3EFEB','#5CC4B7']),vmin=0,vmax=.75)
     im.set_clip_path(Polygon(np.r_[np.c_[tg,Dg],[[14,lo],[tg[0],lo]]],transform=A.transData)); A.plot(tg,Dg,color=TE,lw=1.4); A.scatter([r['tf']],[r['fuel']],s=20,color=BL,ec='w',lw=.7,zorder=6); A.set_xlim(tg[0],14); A.set_ylim(lo,2300); tk(A,[12,13,14],[2100,2200,2300]); A.set_xlabel('Flight time (s)'); A.set_ylabel('Fuel (kg)')
     A.text(12.65,2100,'No feasible landing',ha='center',va='center',fontsize=6.5); A.annotate('6-DoF landing, 0.85%\nabove the bound',xy=(r['tf'],r['fuel']+5),xytext=(11.75,2262),ha='left',va='center',fontsize=6.5,linespacing=1.05,arrowprops=dict(arrowstyle='-',lw=.5,color=MU,shrinkA=0,shrinkB=1)); A.text(12.62,2185,'Lower bound',ha='center',va='center',fontsize=6.5)
     R=[z for z in pickle.load(open('data/sweep.pkl','rb')) if z['status']=='ok']+[z for z in pickle.load(open('data/gapmap.pkl','rb')) if z['status']=='ok']; Q={}
